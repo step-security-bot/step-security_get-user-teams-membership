@@ -108,6 +108,10 @@ export function checkTeamMembership(teams, inputTeams) {
     return inputTeams.length > 0 && teams.some((teamName) => inputTeams.includes(teamName.toLowerCase()))
 }
 
+export function formatTeamsLogMessage(username, organization, inputTeams) {
+    return `Getting teams for ${username} in org ${organization}.${inputTeams.length ? ` Will check if belongs to one of [${inputTeams.join(",")}]` : ''}`.replace(/[\r\n]/g, ' ')
+}
+
 async function run() {
     try {
         await validateSubscription()
@@ -118,7 +122,7 @@ async function run() {
         const inputTeams = parseTeamInput(core.getInput("team"))
         const useTeamSlug = core.getBooleanInput('use_team_slug')
 
-        console.log(`Getting teams for ${username} in org ${organization}.${inputTeams.length ? ` Will check if belongs to one of [${inputTeams.join(",")}]` : ''}`)
+        console.log(formatTeamsLogMessage(username, organization, inputTeams))
 
         const teams = await fetchUserTeams(api, organization, username, useTeamSlug)
         const isTeamMember = checkTeamMembership(teams, inputTeams)

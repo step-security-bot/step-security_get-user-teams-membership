@@ -5,8 +5,8 @@
   "action_type": "node",
   "upstream": {
     "repository": "tspascoal/get-user-teams-membership",
-    "synced_tag": "v4.0.2",
-    "synced_commit": "b2546c5affc730fd8e3d8483ae9ad3621938c2f9",
+    "synced_tag": "v4.0.3",
+    "synced_commit": "239f45b779d25e70c2e669134c6ed90826f008a1",
     "archived": false
   },
   "build": {

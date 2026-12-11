@@ -1,4 +1,5 @@
 name: 'get-user-teams-membership'
+author: step-security
 description: 'Get a user teams membership in an organization'
 inputs:
   organization: 
